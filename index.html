@@ -715,6 +715,13 @@
           <button class="btn-action secondary" onclick="parseSchoolInput()">Распарсить вставленный текст</button>
         </div>
 
+        <div class="set-card">
+          <div class="set-heading">🎓 Синхронизация 1бд3 с сайта колледжа</div>
+          <div class="set-desc">Пары на текущую неделю с CourseSchedule, включая время, корпуса и аудитории.</div>
+          <button type="button" class="btn-action" id="college-sync" onclick="syncCollegeSchedule()">Синхронизировать 1бд3 с сайта</button>
+          <div id="college-msg" role="status" style="font-size:0.85rem;"></div>
+        </div>
+
         <!-- Время звонков -->
         <div class="set-card">
           <div class="set-heading">⏰ Изменить звонки (с 08:00)</div>
@@ -791,6 +798,7 @@
     </div>
   </div>
 
+  <script src="college-week.js"></script>
   <script>
     // --- ДАННЫЕ РАСПИСАНИЯ И ЗВОНКОВ ПО УМОЛЧАНИЮ ---
     const DEF_BOY_BELLS = [
@@ -962,6 +970,103 @@
     }
 
     function toMin(s) { const [h, m] = s.split(':').map(Number); return h * 60 + m; }
+
+    function lessonBell(lesson, bells) {
+      return lesson.start && lesson.end ? lesson : bells.find(b => b.num === lesson.num);
+    }
+
+    function collegeMonday() {
+      const localDate = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Yekaterinburg' });
+      const date = new Date(localDate + 'T00:00:00Z');
+      date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
+      return date.toISOString().slice(0, 10);
+    }
+
+    function readCollegeDays(data) {
+      if (data?.name !== '1бд3' || !Array.isArray(data.days) || data.days.length !== 6) {
+        throw new Error('В источнике нет полной недели для 1бд3.');
+      }
+      const schedule = {};
+      for (const day of data.days) {
+        const index = DAY_NAMES.indexOf(day.day);
+        if (index < 0 || schedule[index] || !Array.isArray(day.lessons)) throw new Error('Некорректный учебный день.');
+        const numbers = new Set(day.lessons.map(l => Number.parseInt(l.label, 10)).filter(Number.isFinite));
+        let next = 1;
+        schedule[index] = day.lessons.map(l => {
+          const time = /^(\d\d:\d\d)\s*[-–—]\s*(\d\d:\d\d)$/.exec(l.time);
+          if (!time || !l.subject?.trim() || !l.label || toMin(time[2]) <= toMin(time[1])) {
+            throw new Error('Не удалось прочитать время или название пары.');
+          }
+          let num = Number.parseInt(l.label, 10);
+          if (!Number.isFinite(num)) {
+            while (numbers.has(next)) next++;
+            num = next++;
+          }
+          const sub = [l.teacher, l.building, l.room, l.isDistance ? 'Дистанционно' : '']
+            .filter(value => value && !/^не указан/i.test(value)).join(' • ');
+          return { num, label: l.label, subject: l.subject, sub, start: time[1], end: time[2] };
+        }).sort((a, b) => a.start.localeCompare(b.start));
+      }
+      if (!Object.values(schedule).some(day => day.length)) throw new Error('Источник вернул пустую неделю.');
+      return schedule;
+    }
+
+    async function collegeText(url) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6500);
+      try {
+        const response = await fetch(url, { signal: controller.signal, cache: 'no-store', credentials: 'omit' });
+        if (!response.ok) throw new Error('Источник недоступен.');
+        return await response.text();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function syncCollegeSchedule() {
+      const button = document.getElementById('college-sync');
+      const msg = document.getElementById('college-msg');
+      if (button.disabled) return;
+      button.disabled = true;
+      msg.textContent = 'Загружаем пары 1бд3…';
+      msg.style.color = '#93c5fd';
+      try {
+        const week = collegeMonday();
+        const url = 'https://courseschedule.ru/api/groups/' + encodeURIComponent('1бд3') + '/schedule?weekStart=' + week;
+        let schedule, fetched;
+        let source = 'CourseSchedule';
+        try {
+          schedule = readCollegeDays(JSON.parse(await collegeText(url)));
+          fetched = new Date();
+        } catch {
+          const copies = [window.collegeWeek];
+          try {
+            const raw = await collegeText('https://raw.githubusercontent.com/kiryaupset/kotek-schedule/HEAD/college-week.js');
+            const match = /^window\.collegeWeek = ([\s\S]+);\s*$/.exec(raw);
+            if (match) copies.push(JSON.parse(match[1]));
+          } catch { /* The bundled copy also works offline. */ }
+          const current = copies.filter(c => c?.week === week && Number.isFinite(Date.parse(c.fetched)))
+            .sort((a, b) => Date.parse(b.fetched) - Date.parse(a.fetched))[0];
+          if (!current) throw new Error('Копия на текущую неделю пока недоступна.');
+          schedule = readCollegeDays(current.data);
+          fetched = new Date(current.fetched);
+          source = 'Копия CourseSchedule';
+        }
+        localStorage.setItem('nk_girl_sched', JSON.stringify(schedule));
+        girlSchedule = schedule;
+        if (document.getElementById('manual-target-sel').value === 'girl') renderManualEditor();
+        renderScheduleView();
+        updateRadar();
+        msg.style.color = '#34d399';
+        msg.textContent = source + ' · неделя с ' + week.split('-').reverse().join('.') +
+          ' · данные получены ' + fetched.toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' });
+      } catch (error) {
+        msg.style.color = '#ef4444';
+        msg.textContent = 'Не удалось синхронизировать 1бд3. ' + error.message;
+      } finally {
+        button.disabled = false;
+      }
+    }
 
     // --- ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ ---
     function goBack() {
@@ -1203,7 +1308,7 @@
       }
 
       lessons.forEach(l => {
-        const bell = bells.find(b => b.num === l.num);
+        const bell = lessonBell(l, bells);
         const isNow = selectedKey === dateKey(now) && bell && curM >= toMin(bell.start) && curM <= toMin(bell.end);
         const { text: hwText, done: isDone } = readHomework(activeSchedTarget, selectedDate, l);
         const hasHw = hwText.trim().length > 0;
@@ -1286,14 +1391,14 @@
         // Статус девушки (1бд3 ОКЭИ)
         const gb = day === 0 ? girlBellsMon : girlBellsOther;
         if (gl.length > 0) {
-          const firstB = gb.find(x => x.num === gl[0].num);
-          const lastB = gb.find(x => x.num === gl[gl.length - 1].num);
+          const firstB = lessonBell(gl[0], gb);
+          const lastB = lessonBell(gl[gl.length - 1], gb);
           if (firstB && m < toMin(firstB.start)) { gTxt = `Начало в ${firstB.start}`; }
           else if (lastB && m > toMin(lastB.end)) { gTxt = "Пары закончились"; }
           else {
             let found = false;
             for (let item of gl) {
-              const b = gb.find(x => x.num === item.num);
+              const b = lessonBell(item, gb);
               if (b && m >= toMin(b.start) && m <= toMin(b.end)) {
                 gTxt = `${item.subject} (до ${b.end})`;
                 found = true;

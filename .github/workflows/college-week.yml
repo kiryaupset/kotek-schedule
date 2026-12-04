@@ -1,0 +1,23 @@
+name: Update college timetable
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: write
+concurrency: college-week
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch current timetable
+        shell: pwsh
+        run: ./scripts/update-college.ps1
+      - name: Save snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add college-week.js
+          git commit -m "Update 1бд3 timetable"
+          git push
