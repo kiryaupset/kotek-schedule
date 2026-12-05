@@ -624,15 +624,17 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
   .settings-group[open] > summary { background-color: var(--mobile-panel); }
   .settings-group > .set-card { background-color: var(--mobile-panel-end); }
 }
+.home-menu { width:100%; max-width:none; padding:24px 18px; gap:14px; }
 .home-menu .pill-btn {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) 36px;
-  min-height: 64px;
-  padding-inline: 16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:66px;
+  padding:12px 20px;
+  border-radius:28px;
 }
-.home-menu .pill-indicator { width: 36px; height: 36px; }
-.home-menu .menu-name { text-align: center; }
-.home-menu .pill-btn::after { justify-self: end; }
+.home-menu .pill-btn::after { content:none; }
+.home-menu .menu-name { font-size:1.15rem; text-align:center; }
 </style>
 </head>
 
@@ -653,15 +655,15 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
     <main class="view-container" id="view-home">
       <div class="home-menu">
         <button class="pill-btn" onclick="openSchedule('boy')">
-          <span class="pill-indicator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 4l9 5-9 5-9-5ZM6 12v5c3 3 9 3 12 0v-5m3-3v7"/></svg></span>
+          
           <span class="menu-name">10а</span>
         </button>
         <button class="pill-btn" onclick="openSchedule('girl')">
-          <span class="pill-indicator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c4-.7 6.7.1 9 2.2 2.3-2.1 5-2.9 9-2.2v13c-4-.7-6.7.1-9 2.2-2.3-2.1-5-2.9-9-2.2zM12 8v12"/></svg></span>
+          
           <span class="menu-name">1бд3</span>
         </button>
         <button class="pill-btn" onclick="openSettings()">
-          <span class="pill-indicator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h7m5 0h4M4 16h3m5 0h8"/><circle cx="13.5" cy="8" r="2.5"/><circle cx="9.5" cy="16" r="2.5"/></svg></span>
+          
           <span class="menu-name">настройки</span>
         </button>
       </div>
