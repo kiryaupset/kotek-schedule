@@ -635,6 +635,33 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
 }
 .home-menu .pill-btn::after { content:none; }
 .home-menu .menu-name { font-size:1.15rem; text-align:center; }
+:root {
+  --control-glass: linear-gradient(155deg, rgba(224,238,251,.10), transparent 46%),
+    linear-gradient(180deg, rgba(47,54,64,.96), rgba(31,36,45,.96));
+  --control-edge: #49515d;
+  --control-highlight: #646d78;
+  --control-text: #f3f5f8;
+  --control-shadow: inset 0 1px 0 rgba(245,249,255,.09), 0 3px 12px rgba(0,0,0,.20);
+}
+.home-menu .pill-btn,
+.settings-group > summary,
+.settings-group .btn-action,
+.settings-group .quick-link {
+  background: var(--control-glass);
+  color: var(--control-text);
+  border: 1px solid var(--control-edge);
+  border-top-color: var(--control-highlight);
+  box-shadow: var(--control-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.settings-group { border: 0; background: transparent; overflow: visible; }
+.settings-group > summary { border-radius: 16px; }
+.settings-group[open] > summary { border-radius: 16px 16px 0 0; }
+.settings-group[open] { background-color: var(--card-bg); }
+.settings-group .set-heading { color: #d7e3ef; }
+.settings-group > summary::after { border-color: #bcc7d4; }
+.settings-group .btn-action:disabled { opacity: .65; }
 </style>
 </head>
 
