@@ -624,6 +624,15 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
   .settings-group[open] > summary { background-color: var(--mobile-panel); }
   .settings-group > .set-card { background-color: var(--mobile-panel-end); }
 }
+.home-menu .pill-btn {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  min-height: 64px;
+  padding-inline: 16px;
+}
+.home-menu .pill-indicator { width: 36px; height: 36px; }
+.home-menu .menu-name { text-align: center; }
+.home-menu .pill-btn::after { justify-self: end; }
 </style>
 </head>
 
