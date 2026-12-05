@@ -7,7 +7,7 @@ const path = require('node:path');
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new vm.Script(script);
-const syncCode = script.slice(script.indexOf('    function parseNikaSchedule('), script.indexOf('    function parseSchoolInput('));
+const syncCode = script.slice(script.indexOf('    function parseNikaSchedule('), script.indexOf('    function updateHeaderDate('));
 const hwCode = script.slice(script.indexOf('    let activeHw ='), script.indexOf('    function renderScheduleView()'));
 const fixture = {
   CLASSES: { '018': '10а', '019': '10б' },
@@ -23,7 +23,7 @@ function context(fetch, { fullApp = false, initialStorage = [], confirm = () => 
   const elements = new Map();
   function element() {
     const children = [];
-    return { value: '', style: {}, children, focus() {}, setAttribute() {}, appendChild(child) { children.push(child); },
+    return { value: '', style: {}, dataset: {}, addEventListener() {}, children, focus() {}, setAttribute() {}, appendChild(child) { children.push(child); },
       set innerHTML(value) { this.markup = value; children.length = 0; }, get innerHTML() { return this.markup; },
       querySelector: () => ({ addEventListener() {} }), classList: { add() {}, remove() {}, toggle() {} } };
   }

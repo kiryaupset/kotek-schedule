@@ -551,6 +551,52 @@
       display: none !important;
     }
   </style>
+<style>
+/* Hallmark · app · Котек · graphite surfaces, tinted controls, existing navigation */
+/* Critique: the class, group and settings each have a recognisable icon at thumb distance. */
+:root{color-scheme:dark;--body-bg:#10151d;--header-bg:#182434;--header-border:#303f52;--card-bg:#1a222e;--btn-pill-bg:#1c2633;--btn-pill-border:#354150;--text-muted:#a3b2c4;--text-white:#eff4fa;--time-green:#a4d5ba;--accent-blue:#426a92;--accent-active:#365977;--row-border:#313c4b;--outer:#0c1016;--panel:#202b39;--blue:#b3d4ff;--lav:#d2c2ec;--mint:#a7d6c3;--blue-bg:#293d55;--lav-bg:#393349;--mint-bg:#293d38;--rim:#ffffff12;--shadow:#00000025}
+html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:var(--body-bg);box-shadow:0 0 0 1px var(--rim)}.app-header{background:linear-gradient(110deg,var(--blue-bg),var(--header-bg) 65%);border-bottom:1px solid var(--header-border);padding-block:16px}.school-title{font-size:1.04rem}.school-sub,.update-time{color:var(--text-muted)}.home-menu{gap:12px;padding:24px 18px}.pill-btn{--tone:var(--blue);--tile:var(--blue-bg);justify-content:flex-start;gap:14px;padding:15px 18px;min-height:84px;border-radius:20px;background:linear-gradient(105deg,var(--tile),var(--btn-pill-bg) 56%);border:1px solid var(--btn-pill-border);box-shadow:inset 0 1px var(--rim),0 3px 8px var(--shadow)}
+.pill-btn:nth-child(2){--tone:var(--lav);--tile:var(--lav-bg)}.pill-btn:nth-child(3){--tone:var(--mint);--tile:var(--mint-bg)}.pill-btn>div{align-items:flex-start!important;text-align:left;gap:3px}.pill-btn>div>span:last-child{color:var(--text-muted)!important}.pill-btn .pill-indicator{position:static;flex:0 0 42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--tile);color:var(--tone);border:1px solid var(--rim)}.pill-indicator svg{width:24px;height:24px}.pill-btn:after{content:"";width:7px;height:7px;border-top:1.5px solid var(--text-muted);border-right:1.5px solid var(--text-muted);transform:rotate(45deg);margin-left:auto}.pill-btn:hover{border-color:var(--tone)}.sync-footer-card,.set-card,.hw-modal-box{background:var(--card-bg);border:1px solid var(--btn-pill-border);border-radius:18px}.sync-footer-card{padding:16px;gap:10px}.sync-line{gap:8px}.sync-val.boy{color:var(--blue)}.sync-val.girl{color:var(--lav)}.nika-footer{color:var(--text-muted)}.schedule-subbar,.lessons-list,.settings-view{background:var(--body-bg)}.lesson-item{background:var(--card-bg);border-color:var(--row-border);border-radius:14px}.day-pill,.pencil-btn,.today-jump-btn,.header-back-btn,.btn-action.secondary{background:var(--panel);color:var(--text-white);border:1px solid var(--btn-pill-border);border-radius:12px}.day-pill.active,.btn-action{background:var(--blue-bg);color:var(--blue);border:1px solid var(--accent-blue);border-radius:12px}.set-input,.bell-item input{background:var(--body-bg);color:var(--text-white);border:1px solid var(--btn-pill-border);border-radius:10px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}}
+</style>
+<style>
+/* Hallmark · app · Liquid Glass · smoked glass over deep blue light */
+:root{--body-bg:#101924;--outer:#090e16;--card-bg:#1a2939;--blue:#b9daef;--lav:#cecbf2;--mint:#b6dfd5;--text-muted:#becddb;--text-white:#eff6fc;--rim-top:#cce9ff60;--rim-side:#bfd9ff30;--film:#a6d9fc18;--smoke:#142333b8;--depth:#030c1a55;--blueglow:#437e8e70;--violetglow:#56588080;--back1:#152335;--back2:#101825;--chip:#afdcff12}
+.app-wrapper{background:radial-gradient(ellipse 75% 30% at -6% 34%,var(--blueglow),transparent),radial-gradient(ellipse 80% 34% at 108% 43%,var(--violetglow),transparent),linear-gradient(155deg,var(--back1),var(--back2) 85%)}
+.app-header,.pill-btn,.sync-footer-card,.lesson-item,.set-card,.hw-modal-box,.btn-action,.pencil-btn,.today-jump-btn,.header-back-btn,.quick-link,.day-pill{background:linear-gradient(133deg,var(--film),transparent 65%),var(--smoke);border:1px solid var(--rim-side);border-top-color:var(--rim-top);box-shadow:inset 0 1px var(--rim),0 6px 16px var(--depth);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.pill-btn{border-radius:24px}.pill-btn .pill-indicator{background:var(--chip);border:1px solid var(--rim-side);border-top-color:var(--rim-top);border-radius:14px}.pill-btn:hover,.btn-action:hover,.quick-link:hover{border-color:var(--rim-top)}.btn-action,.day-pill.active{color:var(--blue);background-color:var(--blue-bg)}.sync-footer-card,.set-card{border-radius:18px}.home-menu,.schedule-subbar,.lessons-list,.settings-view{background:transparent}.set-input,.bell-item input{border-color:var(--rim-side);background:var(--smoke)}.app-header{border-radius:0;border-width:0 0 1px}
+.quick-link{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;color:var(--text-white);text-decoration:none}
+:root{--glass-field-top:#30475c;--glass-field-base:#203449;--glass-field-edge:#516a81}
+.quick-link,.bell-item,.manual-lesson-row{
+  background:linear-gradient(125deg,var(--glass-field-top),var(--glass-field-base));
+  border:1px solid var(--glass-field-edge);
+  border-radius:12px;
+  box-shadow:inset 0 1px var(--rim);
+}
+.bell-item{padding:9px}
+.bell-item label,.quick-link small{color:var(--text-muted)}
+.bell-item input{padding:4px 7px;background:var(--back1);border-color:var(--glass-field-edge)}
+.manual-lesson-row{display:flex;gap:6px;align-items:center;padding:6px}
+#header-sub-title[data-group="girl"]{text-transform:none}
+
+:root{
+ --body-bg:#0d1015;--outer:#080a0d;--back1:#12171f;--back2:#0b0e13;
+ --blueglow:#28394568;--violetglow:#322e4461;--film:#b5c8da10;--smoke:#151b23bd;
+ --rim-top:#c9d9ed38;--rim-side:#c4cfe419;--glass-field-top:#252e39;--glass-field-base:#1a222b;--glass-field-edge:#394452;
+ --blue-bg:#283747;--lav-bg:#302d37;--mint-bg:#273530;--card-bg:#191e25;--panel:#20262e;
+}
+.header-page-title{text-transform:none}
+.menu-name{font-weight:650;font-size:1.08rem}
+.sync-footer-card[hidden]{display:none}
+.settings-group{background:linear-gradient(125deg,var(--film),transparent),var(--smoke);border:1px solid var(--rim-side);border-top-color:var(--rim-top);border-radius:16px;overflow:hidden}
+.settings-group summary{cursor:pointer;list-style:none;padding:17px 18px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+.settings-group summary::-webkit-details-marker{display:none}
+.settings-group summary:after{content:"";width:7px;height:7px;border:solid var(--text-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.settings-group[open] summary:after{transform:rotate(225deg)}
+.settings-group summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.settings-group>.set-card{margin:0;padding:16px;background:transparent;border:0;border-top:1px solid var(--rim-side);border-radius:0;box-shadow:none;backdrop-filter:none}
+.radar-option{display:flex;gap:12px;align-items:center;padding:16px;border-top:1px solid var(--rim-side)}
+.radar-option input{width:18px;height:18px;accent-color:var(--blue)}
+</style>
 </head>
 
 <body>
@@ -560,9 +606,8 @@
       <button class="header-back-btn hidden" id="header-back-btn" onclick="goBack()">←</button>
       <button type="button" class="header-back-btn header-hw-btn hidden" id="header-hw-btn" aria-label="Редактировать домашние задания" aria-pressed="false" onclick="toggleHomeworkEditor()">ДЗ</button>
       <div id="header-home-info">
-        <div class="school-title">Синхронное расписание</div>
-        <div class="school-sub">СОШ №2 & ОКЭИ</div>
-        <div class="update-time" id="header-date">Обновлено: сегодня</div>
+        <div class="school-title">синхронное расписание</div>
+        <div class="update-time" id="header-date">обновлено: сегодня</div>
       </div>
       <div class="header-page-title hidden" id="header-sub-title">РАСПИСАНИЕ</div>
     </header>
@@ -571,30 +616,21 @@
     <main class="view-container" id="view-home">
       <div class="home-menu">
         <button class="pill-btn" onclick="openSchedule('boy')">
-          <span class="pill-indicator"></span>
-          <div style="display:flex; flex-direction:column; align-items:center;">
-            <span style="font-size:1.15rem; font-weight:700;">10а</span>
-            <span style="font-size:0.75rem; color:#94a3b8; font-weight:400;">Школа №2</span>
-          </div>
+          <span class="pill-indicator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 4l9 5-9 5-9-5ZM6 12v5c3 3 9 3 12 0v-5m3-3v7"/></svg></span>
+          <span class="menu-name">10а</span>
         </button>
         <button class="pill-btn" onclick="openSchedule('girl')">
-          <span class="pill-indicator"></span>
-          <div style="display:flex; flex-direction:column; align-items:center;">
-            <span style="font-size:1.15rem; font-weight:700;">1бд3</span>
-            <span style="font-size:0.75rem; color:#94a3b8; font-weight:400;">ОКЭИ • Банковское дело</span>
-          </div>
+          <span class="pill-indicator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c4-.7 6.7.1 9 2.2 2.3-2.1 5-2.9 9-2.2v13c-4-.7-6.7.1-9 2.2-2.3-2.1-5-2.9-9-2.2zM12 8v12"/></svg></span>
+          <span class="menu-name">1бд3</span>
         </button>
         <button class="pill-btn" onclick="openSettings()">
-          <span class="pill-indicator"></span>
-          <div style="display:flex; flex-direction:column; align-items:center;">
-            <span style="font-size:1.05rem; font-weight:700;">НАСТРОЙКИ</span>
-            <span style="font-size:0.75rem; color:#94a3b8; font-weight:400;">Звонки, Gemini ИИ, редактирование</span>
-          </div>
+          <span class="pill-indicator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h7m5 0h4M4 16h3m5 0h8"/><circle cx="13.5" cy="8" r="2.5"/><circle cx="9.5" cy="16" r="2.5"/></svg></span>
+          <span class="menu-name">настройки</span>
         </button>
       </div>
 
       <!-- СИНХРОННЫЙ РАДАР -->
-      <div class="sync-footer-card">
+      <div class="sync-footer-card" id="home-radar" hidden>
         <div class="sync-line">
           <span class="sync-label">Ты (10а):</span>
           <span class="sync-val boy" id="radar-boy">Определяем...</span>
@@ -644,132 +680,107 @@
     <!-- 3. ЭКРАН НАСТРОЕК -->
     <section class="view-container hidden" id="view-settings">
       <div class="settings-view">
-        <!-- Быстрые ссылки -->
-        <div class="set-card" style="gap:8px;">
-          <div class="set-heading">🔗 Быстрые ссылки</div>
-          <a href="https://raspisanie.nikasoft.ru/17407888.html#cls" target="_blank" rel="noopener"
-            style="display:flex; align-items:center; gap:10px; background:#11141a; border:1px solid #2e3543; border-radius:8px; padding:10px 14px; text-decoration:none; color:#fff;">
-            <span style="font-size:1.3rem;">🏫</span>
-            <div style="display:flex; flex-direction:column;">
-              <span style="font-size:0.88rem; font-weight:600;">Расписание СОШ №2</span>
-              <span style="font-size:0.72rem; color:#94a3b8;">raspisanie.nikasoft.ru</span>
-            </div>
-            <span style="margin-left:auto; color:#475569; font-size:1rem;">→</span>
-          </a>
-          <a href="https://oksei.ru" target="_blank" rel="noopener"
-            style="display:flex; align-items:center; gap:10px; background:#11141a; border:1px solid #2e3543; border-radius:8px; padding:10px 14px; text-decoration:none; color:#fff;">
-            <span style="font-size:1.3rem;">🎓</span>
-            <div style="display:flex; flex-direction:column;">
-              <span style="font-size:0.88rem; font-weight:600;">Сайт ОКЭИ</span>
-              <span style="font-size:0.72rem; color:#94a3b8;">oksei.ru</span>
-            </div>
-            <span style="margin-left:auto; color:#475569; font-size:1rem;">→</span>
-          </a>
-        </div>
-
+<details class="settings-group"><summary>ссылки</summary>
+<div class="set-card"><a class="quick-link" href="https://raspisanie.nikasoft.ru/17407888.html#cls" target="_blank" rel="noopener">расписание школы №2</a><a class="quick-link" href="https://courseschedule.ru/" target="_blank" rel="noopener">расписание колледжа (CourseSchedule)</a></div>
+</details>
+<details class="settings-group"><summary>импорт расписания</summary>
         <!-- API Ключ -->
         <div class="set-card">
-          <div class="set-heading">🔑 Gemini API Ключ</div>
-          <div class="set-desc">Для работы нейросети по распознаванию фото расписания. Ключ сохраняется в браузере.
-          </div>
+          <div class="set-heading">ключ Gemini API</div>
           <input type="password" id="api-key-field" class="set-input" placeholder="AIzaSy...">
-          <button class="btn-action" onclick="saveApiKey()">Сохранить ключ</button>
+          <button class="btn-action" onclick="saveApiKey()">сохранить ключ</button>
         </div>
 
         <!-- Расписание по фото -->
         <div class="set-card">
-          <div class="set-heading">📸 Расписание по фото (ИИ)</div>
-          <div class="set-desc">Сфотографируй расписание школы или колледжа — нейросеть заполнит уроки автоматически:
-          </div>
+          <div class="set-heading">расписание по фото</div>
           <select id="photo-target-sel" class="set-input">
-            <option value="girl">Для 1бд3 (ОКЭИ)</option>
-            <option value="boy">Для 10а (Школа №2)</option>
+            <option value="girl">для 1бд3 (ОКЭИ)</option>
+            <option value="boy">для 10а (Школа №2)</option>
           </select>
           <select id="photo-mode-sel" class="set-input" aria-label="Период расписания на фото" onchange="updatePhotoDateField()">
-            <option value="weekly">Расписание на неделю</option>
-            <option value="date">Замена на один день</option>
+            <option value="weekly">расписание на неделю</option>
+            <option value="date">замена на один день</option>
           </select>
           <input type="date" id="photo-date" class="set-input hidden" aria-label="Дата замены по фото">
           <input type="file" id="photo-file-field" accept="image/*" class="set-input">
-          <button class="btn-action" id="photo-upload-btn" onclick="parseSchedulePhoto()">Распознать фото через
+          <button class="btn-action" id="photo-upload-btn" onclick="parseSchedulePhoto()">распознать фото через
             Gemini</button>
           <div id="photo-msg" style="font-size:0.75rem; color:#60a5fa;"></div>
         </div>
 
         <!-- Сайт школы Ника-Софт -->
         <div class="set-card">
-          <div class="set-heading">🌐 Синхронизация 10а с сайта школы</div>
-          <div class="set-desc">Сайт школы: МОБУ Саракташская СОШ №2. Система автоматически извлекает расписание и
-            замены конкретно для <b>10а класса</b>:</div>
-          <input type="text" id="school-link-field" class="set-input"
-            value="https://raspisanie.nikasoft.ru/17407888.html#cls">
+          <div class="set-heading">синхронизация 10а</div>
           <div style="display:flex; gap:8px;">
-            <button class="btn-action" style="flex:1;" onclick="syncSchoolSchedule()">⚡ Синхронизировать 10а с
+            <button class="btn-action" style="flex:1;" onclick="syncSchoolSchedule()">синхронизировать 10а с
               сайта</button>
           </div>
           <div id="school-msg" style="font-size:0.75rem; color:#34d399; font-weight:500;"></div>
 
-          <div class="set-desc" style="margin-top:6px;">Или вставьте скопированный текст расписания/замен вручную:</div>
-          <textarea id="school-text-field" class="set-input" style="height:60px;"
-            placeholder="Вставьте сюда скопированный текст или код страницы расписания..."></textarea>
-          <button class="btn-action secondary" onclick="parseSchoolInput()">Распарсить вставленный текст</button>
         </div>
 
         <div class="set-card">
-          <div class="set-heading">🎓 Синхронизация 1бд3 с сайта колледжа</div>
-          <div class="set-desc">Пары на текущую неделю с CourseSchedule, включая время, корпуса и аудитории.</div>
-          <button type="button" class="btn-action" id="college-sync" onclick="syncCollegeSchedule()">Синхронизировать 1бд3 с сайта</button>
+          <div class="set-heading">синхронизация 1бд3</div>
+          <button type="button" class="btn-action" id="college-sync" onclick="syncCollegeSchedule()">синхронизировать 1бд3 с сайта</button>
           <div id="college-msg" role="status" style="font-size:0.85rem;"></div>
         </div>
 
+
+</details>
+<details class="settings-group"><summary>ручная настройка</summary>
         <!-- Время звонков -->
         <div class="set-card">
-          <div class="set-heading">⏰ Изменить звонки (с 08:00)</div>
-          <div class="set-desc">Звонки 10а класса:</div>
+          <div class="set-heading">звонки</div>
+          <div class="set-desc">звонки 10а класса:</div>
           <div class="bell-grid" id="bell-edit-boy"></div>
 
-          <div class="set-desc" style="margin-top:6px;">Звонки ОКЭИ (Понедельник):</div>
+          <div class="set-desc" style="margin-top:6px;">звонки ОКЭИ (Понедельник):</div>
           <div class="bell-grid" id="bell-edit-girl-mon"></div>
 
-          <div class="set-desc" style="margin-top:6px;">Звонки ОКЭИ (Вт - Сб):</div>
+          <div class="set-desc" style="margin-top:6px;">звонки ОКЭИ (Вт - Сб):</div>
           <div class="bell-grid" id="bell-edit-girl-other"></div>
 
           <div style="display:flex; gap:8px; margin-top:8px;">
-            <button class="btn-action" style="flex:1;" onclick="saveBells()">Сохранить звонки</button>
-            <button class="btn-action secondary" style="flex:1;" onclick="resetBells()">Сбросить</button>
+            <button class="btn-action" style="flex:1;" onclick="saveBells()">сохранить звонки</button>
+            <button class="btn-action secondary" style="flex:1;" onclick="resetBells()">сбросить</button>
           </div>
         </div>
 
         <!-- 5. Ручной редактор уроков -->
         <div class="set-card">
-          <div class="set-heading">✏️ Ручное редактирование предметов</div>
-          <div class="set-desc">Изменение уроков на любой день недели для школы или колледжа:</div>
+          <div class="set-heading">предметы</div>
           <div style="display:flex; gap:8px;">
             <select id="manual-target-sel" class="set-input" onchange="renderManualEditor()">
               <option value="boy">10а (Школа №2)</option>
               <option value="girl">1бд3 (ОКЭИ)</option>
             </select>
             <select id="manual-day-sel" class="set-input" onchange="renderManualEditor()">
-              <option value="0">Понедельник</option>
-              <option value="1">Вторник</option>
-              <option value="2">Среда</option>
-              <option value="3">Четверг</option>
-              <option value="4">Пятница</option>
-              <option value="5">Суббота</option>
+              <option value="0">понедельник</option>
+              <option value="1">вторник</option>
+              <option value="2">среда</option>
+              <option value="3">четверг</option>
+              <option value="4">пятница</option>
+              <option value="5">суббота</option>
             </select>
           </div>
           <select id="manual-mode-sel" class="set-input" aria-label="Период редактирования" onchange="renderManualEditor()">
-            <option value="weekly">Обычное расписание</option>
-            <option value="date">Замена на один день</option>
+            <option value="weekly">обычное расписание</option>
+            <option value="date">замена на один день</option>
           </select>
           <input type="date" id="manual-date" class="set-input hidden" aria-label="Дата замены" onchange="renderManualEditor()">
           <div id="manual-lessons-list" style="display:flex; flex-direction:column; gap:6px; margin-top:6px;"></div>
           <div style="display:flex; gap:8px; margin-top:6px;">
-            <button class="btn-action secondary" style="flex:1;" onclick="addManualLessonRow()">+ Добавить урок</button>
-            <button class="btn-action" style="flex:1;" onclick="saveManualSchedule()">Сохранить уроки</button>
+            <button class="btn-action secondary" style="flex:1;" onclick="addManualLessonRow()">+ добавить урок</button>
+            <button class="btn-action" style="flex:1;" onclick="saveManualSchedule()">сохранить уроки</button>
           </div>
-          <button class="btn-action secondary hidden" id="manual-remove-replacement" onclick="removeDayReplacement()">Удалить замену на эту дату</button>
+          <button class="btn-action secondary hidden" id="manual-remove-replacement" onclick="removeDayReplacement()">удалить замену на эту дату</button>
         </div>
+
+</details>
+<details class="settings-group"><summary>главный экран</summary>
+<label class="radar-option"><input id="show-radar" type="checkbox"> показывать радар</label>
+</details>
       </div>
       <div class="nika-footer">© Котек</div>
     </section>
@@ -1100,7 +1111,8 @@
       document.getElementById('header-home-info').classList.add('hidden');
       const titleEl = document.getElementById('header-sub-title');
       titleEl.classList.remove('hidden');
-      titleEl.textContent = target === 'boy' ? 'РАСПИСАНИЕ 10а' : 'РАСПИСАНИЕ 1бд3 ОКЭИ';
+      titleEl.dataset.group = target;
+      titleEl.textContent = target === 'boy' ? 'расписание 10а' : 'расписание 1бд3';
 
       renderScheduleView();
     }
@@ -1115,7 +1127,7 @@
       document.getElementById('header-home-info').classList.add('hidden');
       const titleEl = document.getElementById('header-sub-title');
       titleEl.classList.remove('hidden');
-      titleEl.textContent = 'НАСТРОЙКИ';
+      titleEl.textContent = 'настройки';
 
       renderSettingsView();
       updatePhotoDateField();
@@ -1350,7 +1362,19 @@
     const renderDaySchedule = renderScheduleView;
 
     // --- СИНХРОННЫЙ РАДАР (КТО ГДЕ И ПЕРЕМЕНЫ) ---
+
+    const radarToggle = document.getElementById('show-radar');
+    const radarCard = document.getElementById('home-radar');
+    radarToggle.checked = localStorage.getItem('nk_show_radar') === 'true';
+    radarCard.hidden = !radarToggle.checked;
+    radarToggle.addEventListener('change', () => {
+      radarCard.hidden = !radarToggle.checked;
+      localStorage.setItem('nk_show_radar', String(radarToggle.checked));
+      if (radarToggle.checked) updateRadar();
+    });
+
     function updateRadar() {
+      if (radarCard.hidden) return;
       const now = new Date();
       const day = weekdayIndex(now);
       const m = now.getHours() * 60 + now.getMinutes();
@@ -2177,7 +2201,7 @@
         }
         if (data.EXPORT_DATE) {
           const headerDate = document.getElementById('header-date');
-          if (headerDate) headerDate.textContent = `Обновлено: ${data.EXPORT_DATE} ${data.EXPORT_TIME || ''}`;
+          if (headerDate) headerDate.textContent = `обновлено: ${data.EXPORT_DATE} ${data.EXPORT_TIME || ''}`;
         }
         renderDaySchedule();
         if (typeof updateRadar === 'function') updateRadar();
@@ -2191,33 +2215,6 @@
       }
     }
 
-    function parseSchoolInput() {
-      const text = document.getElementById('school-text-field').value.trim();
-      const status = document.getElementById('school-msg');
-      if (!text) { alert('Вставьте текст или HTML со страницы расписания!'); return; }
-
-      try {
-        if (text.includes('NIKA') || text.includes('CLASS_SCHEDULE')) {
-          const start = text.indexOf('{');
-          const end = text.lastIndexOf('}') + 1;
-          const jsonStr = text.substring(start, end);
-          const nika = JSON.parse(jsonStr);
-          parseNikaSchedule(nika);
-          status.style.color = '#34d399';
-          status.textContent = '✓ Расписание 10а из вставленного кода успешно загружено!';
-          updateRadar();
-          return;
-        }
-
-        // Парсинг обычного текстового списка
-        const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
-        status.style.color = '#34d399';
-        status.textContent = '✓ Текст расписания сохранен!';
-      } catch (e) {
-        status.style.color = '#ef4444';
-        status.textContent = 'Ошибка парсинга: ' + e.message;
-      }
-    }
 
     // Инициализация
 
@@ -2228,7 +2225,7 @@
       const dateStr = `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()} г.`;
       const timeStr = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
       const el = document.getElementById('header-date');
-      if (el) el.textContent = `Обновлено: ${dateStr}, ${timeStr}`;
+      if (el) el.textContent = `обновлено: ${dateStr}, ${timeStr}`;
     }
 
     // --- СБРОС ЗВОНКОВ ---
@@ -2272,7 +2269,7 @@
       cont.innerHTML = manualLessons.map((l, idx) => {
         const subVal = l.sub || (l.teacher ? `${l.teacher} • ${l.room || ''}` : '');
         return `
-          <div style="display:flex; gap:6px; align-items:center; background:#11141a; padding:6px; border-radius:6px; border:1px solid #282f3d;">
+          <div class="manual-lesson-row">
             <span style="font-weight:700; width:20px; text-align:center; color:#94a3b8; font-size:0.85rem;">${l.num}</span>
             <input type="text" class="set-input" id="med_subj_${idx}" placeholder="Предмет" value="${escapeAttr(l.subject)}" style="flex:2; min-width:0; padding:5px 8px; font-size:0.8rem;">
             <input type="text" class="set-input" id="med_sub_${idx}" placeholder="${target === 'boy' ? 'Кабинет / Учитель' : 'Ауд. / Преподаватель'}" value="${escapeAttr(subVal)}" style="flex:2; min-width:0; padding:5px 8px; font-size:0.8rem;">
