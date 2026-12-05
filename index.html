@@ -663,6 +663,8 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
 .settings-group > .group-toggle::after { border-color: #bcc7d4; }
 .settings-group .btn-action:disabled { opacity: .65; }
 :root { --menu-face: #1b222a; }
+.settings-group .quick-link,
+.settings-group .btn-action,
 .home-menu .pill-btn,
 .settings-group > .group-toggle,
 .settings-group[open] > .group-toggle {
@@ -672,6 +674,19 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
 }
 .settings-group .group-toggle { width:100%; margin:0; font-family:inherit; font-size:1rem; text-align:left; color:var(--control-text); appearance:none; }
 .group-content[hidden]{display:none}
+.lessons-list .lesson-item {
+  background: var(--body-bg);
+  border: 0;
+  border-bottom: 1px solid var(--row-border);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.lessons-list .lesson-item.is-now {
+  background: #1c1519;
+  border-left: 3px solid var(--now-badge);
+}
 </style>
 </head>
 
