@@ -662,6 +662,14 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
 .settings-group .set-heading { color: #d7e3ef; }
 .settings-group > summary::after { border-color: #bcc7d4; }
 .settings-group .btn-action:disabled { opacity: .65; }
+:root { --menu-face: #1b222a; }
+.home-menu .pill-btn,
+.settings-group > summary,
+.settings-group[open] > summary {
+  background: var(--menu-face);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 </style>
 </head>
 
