@@ -588,12 +588,12 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
 .menu-name{font-weight:650;font-size:1.08rem}
 .sync-footer-card[hidden]{display:none}
 .settings-group{background:linear-gradient(125deg,var(--film),transparent),var(--smoke);border:1px solid var(--rim-side);border-top-color:var(--rim-top);border-radius:16px;overflow:hidden}
-.settings-group summary{cursor:pointer;list-style:none;padding:17px 18px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
-.settings-group summary::-webkit-details-marker{display:none}
-.settings-group summary:after{content:"";width:7px;height:7px;border:solid var(--text-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-.settings-group[open] summary:after{transform:rotate(225deg)}
-.settings-group summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
-.settings-group>.set-card{margin:0;padding:16px;background:transparent;border:0;border-top:1px solid var(--rim-side);border-radius:0;box-shadow:none;backdrop-filter:none}
+.settings-group .group-toggle{cursor:pointer;list-style:none;padding:17px 18px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+.settings-group .group-toggle::-webkit-details-marker{display:none}
+.settings-group .group-toggle:after{content:"";width:7px;height:7px;border:solid var(--text-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.settings-group[open] .group-toggle:after{transform:rotate(225deg)}
+.settings-group .group-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.settings-group>.group-content>.set-card{margin:0;padding:16px;background:transparent;border:0;border-top:1px solid var(--rim-side);border-radius:0;box-shadow:none;backdrop-filter:none}
 .radar-option{display:flex;gap:12px;align-items:center;padding:16px;border-top:1px solid var(--rim-side)}
 .radar-option input{width:18px;height:18px;accent-color:var(--blue)}
 /* Compact home navigation */
@@ -619,10 +619,10 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
     background: linear-gradient(120deg, var(--mobile-panel), var(--mobile-panel-end));
     border-color: var(--mobile-edge);
   }
-  .settings-group summary { min-height: 48px; padding: 12px 16px; }
-  .settings-group summary:after { border-color: var(--mobile-arrow); border-width: 0 2px 2px 0; }
-  .settings-group[open] > summary { background-color: var(--mobile-panel); }
-  .settings-group > .set-card { background-color: var(--mobile-panel-end); }
+  .settings-group .group-toggle { min-height: 48px; padding: 12px 16px; }
+  .settings-group .group-toggle:after { border-color: var(--mobile-arrow); border-width: 0 2px 2px 0; }
+  .settings-group[open] > .group-toggle { background-color: var(--mobile-panel); }
+  .settings-group > .group-content > .set-card { background-color: var(--mobile-panel-end); }
 }
 .home-menu { width:100%; max-width:none; padding:24px 18px; gap:14px; }
 .home-menu .pill-btn {
@@ -644,7 +644,7 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
   --control-shadow: inset 0 1px 0 rgba(245,249,255,.09), 0 3px 12px rgba(0,0,0,.20);
 }
 .home-menu .pill-btn,
-.settings-group > summary,
+.settings-group > .group-toggle,
 .settings-group .btn-action,
 .settings-group .quick-link {
   background: var(--control-glass);
@@ -656,20 +656,22 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
   -webkit-backdrop-filter: blur(12px);
 }
 .settings-group { border: 0; background: transparent; overflow: visible; }
-.settings-group > summary { border-radius: 16px; }
-.settings-group[open] > summary { border-radius: 16px 16px 0 0; }
+.settings-group > .group-toggle { border-radius: 16px; }
+.settings-group[open] > .group-toggle { border-radius: 16px 16px 0 0; }
 .settings-group[open] { background-color: var(--card-bg); }
 .settings-group .set-heading { color: #d7e3ef; }
-.settings-group > summary::after { border-color: #bcc7d4; }
+.settings-group > .group-toggle::after { border-color: #bcc7d4; }
 .settings-group .btn-action:disabled { opacity: .65; }
 :root { --menu-face: #1b222a; }
 .home-menu .pill-btn,
-.settings-group > summary,
-.settings-group[open] > summary {
+.settings-group > .group-toggle,
+.settings-group[open] > .group-toggle {
   background: var(--menu-face);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
+.settings-group .group-toggle { width:100%; margin:0; font-family:inherit; font-size:1rem; text-align:left; color:var(--control-text); appearance:none; }
+.group-content[hidden]{display:none}
 </style>
 </head>
 
@@ -754,10 +756,10 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
     <!-- 3. ЭКРАН НАСТРОЕК -->
     <section class="view-container hidden" id="view-settings">
       <div class="settings-view">
-<details class="settings-group"><summary>ссылки</summary>
+<section class="settings-group"><button type="button" class="group-toggle" aria-expanded="false" aria-controls="group-links" onclick="toggleSettingsGroup(this)">ссылки</button><div id="group-links" class="group-content" hidden>
 <div class="set-card"><a class="quick-link" href="https://raspisanie.nikasoft.ru/17407888.html#cls" target="_blank" rel="noopener">расписание школы №2</a><a class="quick-link" href="https://courseschedule.ru/" target="_blank" rel="noopener">расписание колледжа (CourseSchedule)</a></div>
-</details>
-<details class="settings-group"><summary>импорт расписания</summary>
+</div></section>
+<section class="settings-group"><button type="button" class="group-toggle" aria-expanded="false" aria-controls="group-import" onclick="toggleSettingsGroup(this)">импорт расписания</button><div id="group-import" class="group-content" hidden>
         <!-- API Ключ -->
         <div class="set-card">
           <div class="set-heading">ключ Gemini API</div>
@@ -801,8 +803,8 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
         </div>
 
 
-</details>
-<details class="settings-group"><summary>ручная настройка</summary>
+</div></section>
+<section class="settings-group"><button type="button" class="group-toggle" aria-expanded="false" aria-controls="group-edit" onclick="toggleSettingsGroup(this)">ручная настройка</button><div id="group-edit" class="group-content" hidden>
         <!-- Время звонков -->
         <div class="set-card">
           <div class="set-heading">звонки</div>
@@ -851,10 +853,10 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
           <button class="btn-action secondary hidden" id="manual-remove-replacement" onclick="removeDayReplacement()">удалить замену на эту дату</button>
         </div>
 
-</details>
-<details class="settings-group"><summary>главный экран</summary>
+</div></section>
+<section class="settings-group"><button type="button" class="group-toggle" aria-expanded="false" aria-controls="group-home" onclick="toggleSettingsGroup(this)">главный экран</button><div id="group-home" class="group-content" hidden>
 <label class="radar-option"><input id="show-radar" type="checkbox"> показывать радар</label>
-</details>
+</div></section>
       </div>
       <div class="nika-footer">© Котек</div>
     </section>
@@ -1189,6 +1191,14 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
       titleEl.textContent = target === 'boy' ? 'расписание 10а' : 'расписание 1бд3';
 
       renderScheduleView();
+    }
+
+    function toggleSettingsGroup(button) {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      const expanded = panel.hidden;
+      panel.hidden = !expanded;
+      button.setAttribute('aria-expanded', String(expanded));
+      button.parentElement.toggleAttribute('open', expanded);
     }
 
     function openSettings() {
