@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8"><meta name="color-scheme" content="dark">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Расписание Котек: 10а и 1бд3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -596,6 +596,34 @@ html,body{overflow-x:clip}body{background:var(--outer)}.app-wrapper{background:v
 .settings-group>.set-card{margin:0;padding:16px;background:transparent;border:0;border-top:1px solid var(--rim-side);border-radius:0;box-shadow:none;backdrop-filter:none}
 .radar-option{display:flex;gap:12px;align-items:center;padding:16px;border-top:1px solid var(--rim-side)}
 .radar-option input{width:18px;height:18px;accent-color:var(--blue)}
+/* Compact home navigation */
+.home-menu{width:100%;max-width:420px;margin-inline:auto;gap:10px;padding-block:20px}
+.home-menu .pill-btn{border-radius:999px;min-height:58px;padding:8px 18px 8px 12px;gap:12px}
+.home-menu .pill-indicator{flex-basis:34px;height:34px;border-radius:50%}
+.home-menu .pill-indicator svg{width:19px;height:19px}
+.home-menu .menu-name{font-size:1rem}
+@media (max-width: 600px) {
+  :root {
+    --mobile-panel: #283542;
+    --mobile-panel-end: #202b36;
+    --mobile-edge: #56697c;
+    --mobile-ink: #eff5fb;
+    --mobile-arrow: #c0d0e0;
+  }
+  .home-menu { max-width: 380px; padding: 16px 18px; gap: 8px; }
+  .home-menu .pill-btn { min-height: 52px; padding: 7px 16px 7px 10px; }
+  .home-menu .pill-indicator { flex-basis: 32px; height: 32px; }
+  .settings-view { gap: 10px; }
+  .settings-group {
+    color: var(--mobile-ink);
+    background: linear-gradient(120deg, var(--mobile-panel), var(--mobile-panel-end));
+    border-color: var(--mobile-edge);
+  }
+  .settings-group summary { min-height: 48px; padding: 12px 16px; }
+  .settings-group summary:after { border-color: var(--mobile-arrow); border-width: 0 2px 2px 0; }
+  .settings-group[open] > summary { background-color: var(--mobile-panel); }
+  .settings-group > .set-card { background-color: var(--mobile-panel-end); }
+}
 </style>
 </head>
 
